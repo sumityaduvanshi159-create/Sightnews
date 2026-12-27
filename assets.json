@@ -1,1 +1,4 @@
-https://github.com/sumityaduvanshi159-create/Sightnews/new/main?filename=assets.json
+---
+layout: null
+---
+[{% for f in site.static_files %}{{ f.path | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]
