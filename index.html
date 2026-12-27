@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>दृष्टि | SIGHT</title>
+<meta name="claude:search" content="A bilingual Hindi and English news and investigative journalism website front-end. Readers switch language, browse sections, read clearly labelled sample stories, see documentaries and search. Navy and gold newspaper style.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#151515;--head:#081747;--line:#d9dbe3;--soft:#FFE3A1;--softink:#151515;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1224;--ink:#eceef5;--head:#fff;--line:#2b334f;--soft:#3a3014;--softink:#FFE3A1}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1224;--ink:#eceef5;--head:#fff;--line:#2b334f;--soft:#3a3014;--softink:#FFE3A1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 SiteBody,'Noto Sans','Noto Sans Devanagari',sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,.logo{font-family:SiteHead,Newsreader,'Noto Serif Devanagari',serif;color:var(--head);line-height:1.2;margin:0 0 8px}
+:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.45}
+.w{max-width:1100px;margin:auto;padding:0 16px}
+.top{background:#050D2D;color:#fff;font-size:13px}.top .w,.mast{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:6px}button[aria-pressed=true]{color:#FFAE00;font-weight:600}
+.logo{font-size:44px;font-weight:700;margin:0}.logo{display:block}.logo img{display:block;width:120px;height:120px}
+input{font:inherit;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+nav{background:#081747;color:#fff;border-bottom:4px solid #FFAE00}nav .w{display:flex;overflow-x:auto;gap:20px;white-space:nowrap;padding-top:10px;padding-bottom:10px}
+nav a[aria-current]{color:#FFAE00}
+.lead{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin:24px 0}.lead h1{font-size:clamp(28px,5vw,44px)}
+.lead aside article{border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:12px}
+.ph{aspect-ratio:16/9;background:#081747;color:#FFE3A1;display:grid;place-items:center;font-size:13px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;margin:12px 0 32px}
+.sec{border-top:3px solid var(--head);padding-top:8px;font-size:26px}
+small{display:block;opacity:.75}
+.tag{background:var(--soft);color:var(--softink);padding:2px 8px;font-size:13px;display:inline-block;margin-bottom:6px}
+.docs{background:#050D2D;color:#fff;padding:24px 0}.docs h2,.docs h3{color:#fff}.docs .ph{border:1px solid #FFAE00}
+.btn{display:inline-block;background:#FFAE00;color:#050D2D;padding:8px 16px;font-weight:600}
+.story{max-width:680px;margin:24px auto}
+footer{border-top:4px solid #FFAE00;padding:20px 0;margin-top:24px}footer a{margin-right:16px}
+@media(max-width:700px){.lead{grid-template-columns:1fr}.logo{font-size:36px}}
+.head{background:#081747;color:#fff}.head .mast{padding-top:12px;padding-bottom:12px}.head .logo{order:2;margin-left:auto}.head .mast>div{order:2;margin-left:auto}.head input{background:#fff;color:#151515;width:170px}#tagline{display:none}
+nav{background:#081747;border-top:1px solid #ffffff33}nav .w{gap:0}nav .main a{font:700 20px/1.3 SiteHead,Newsreader,'Noto Serif Devanagari',serif;padding:0 18px 6px 8px;border-left:1px solid #ffffff55;border-bottom:4px solid transparent}nav .main a[aria-current]{border-bottom-color:#FFAE00}
+nav .sub{border-top:1px solid #ffffff33;font-size:14px}nav .sub a{padding-right:16px}
+.hero{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin-top:16px}.hero h1{font-size:clamp(28px,4.5vw,42px)}.hero .ph{aspect-ratio:4/3;margin:0}
+.briefs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:16px;padding-top:8px}.briefs a{padding:0 10px;border-left:1px solid var(--line);font-size:14px;line-height:1.5}.briefs a:first-child{border:0;padding-left:0}.briefs b{color:#a86f00;display:block}
+.second{border-top:1px solid var(--line);margin-top:20px;padding-top:8px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero .ph{order:-1}.briefs{grid-template-columns:1fr 1fr;row-gap:14px}.briefs a:nth-child(3){border:0;padding-left:0}.head input{width:130px}}
+.ad{max-width:728px;margin:16px auto;padding:0 16px;text-align:center}.ad div{border:1px dashed var(--line);min-height:90px;display:grid;place-items:center;font-size:14px}
+.intro{background:#050D2D;color:#fff;padding:40px 0}.intro h1{color:#fff;font-size:clamp(36px,7vw,64px)}.intro p{max-width:560px}.intro a{margin:0 10px 8px 0}.intro .alt{display:inline-block;border:1px solid #FFAE00;padding:7px 16px}
+img,video{max-width:100%}body{overflow-wrap:break-word}.grid>*,.hero>*,.lead>*{min-width:0}
+.ph{overflow:hidden}.ph img,.ph video{width:100%;height:100%;object-fit:cover}.ph video{object-fit:contain}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,46%),1fr));gap:12px;margin:12px 0 32px}.gal img,.gal video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#050D2D}.gal video{object-fit:contain}
+#nav{display:block;padding-top:8px;padding-bottom:0}nav .w{-webkit-overflow-scrolling:touch;scrollbar-width:none}button{min-width:44px;min-height:40px}
+@media(max-width:600px){.logo img{width:88px;height:88px}.head .mast{flex-wrap:nowrap}.head input{width:100%;font-size:16px}.head .mast>div{flex:none}nav .main a{font-size:17px;padding-right:12px}.intro{padding:28px 0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span id="clock"></span><span><button data-l="hi">हिन्दी</button>|<button data-l="en">ENGLISH</button></span></div></div>
+<header class="head"><div class="w mast"><div><a class="logo" id="logo"></a><small id="tagline"></small></div><input id="q" type="search"></div></header>
+<nav><div class="w" id="nav"></div></nav>
+<aside class="ad"><small></small><div></div></aside>
+<main id="main"></main>
+<aside class="ad"><small></small><div></div></aside>
+<footer><div class="w" id="foot"></div></footer>
+<script>
+const FALLBACK=["assets/favicon.png", "assets/gallery-01.webp", "assets/gallery-02.webp", "assets/gallery-03.webp", "assets/gallery-04.webp", "assets/gallery-05.webp", "assets/gallery-06.webp", "assets/gallery-07.webp", "assets/gallery-video-1.mp4", "assets/gallery-video-2.mp4", "assets/logo-en.webp", "assets/logo-hi.webp"];
+// Assets are found by file name, in any folder. assets.json is generated by GitHub Pages.
+let FILES=FALLBACK;
+const IMG="png|jpe?g|webp|avif|gif|svg",VID="mp4|webm",FONT="woff2|woff|ttf|otf";
+const base=p=>p.split("/").pop().replace(/\.[^.]+$/,"").toLowerCase();
+const kind=(p,x)=>new RegExp("\\.("+x+")$","i").test(p);
+const url=p=>p.split("/").map(encodeURIComponent).join("/");
+const find=(n,x=IMG)=>{const p=FILES.find(f=>base(f)==n&&kind(f,x));return p?url(p):""};
+const pic=(n,alt="")=>{const v=find(n,VID),p=find(n);return `<div class="ph">${v?`<video src="${v}" ${p?`poster="${p}"`:""} controls playsinline preload="metadata"></video>`:p?`<img src="${p}" alt="${alt.replace(/"/g,"&quot;")}" loading="lazy" decoding="async">`:T[L].photo}</div>`};
+const gallery=()=>{const used=/^(logo-(en|hi)|favicon|a\d+|doc-\d+)$/,m=FILES.filter(f=>kind(f,IMG+"|"+VID)&&!used.test(base(f)));return m.length?`<section class="w"><h2 class="sec">${P("Gallery","गैलरी")}</h2><div class="gal">${m.map(f=>kind(f,VID)?`<video src="${url(f)}#t=0.1" controls playsinline preload="metadata"></video>`:`<a href="${url(f)}" target="_blank" rel="noopener"><img src="${url(f)}" alt="${P("Gallery photo","गैलरी तस्वीर")}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>`).join("")}</div></section>`:""};
+function fonts(){for(const [n,fam] of [["font-heading","SiteHead"],["font-body","SiteBody"]]){const u=find(n,FONT);if(u)new FontFace(fam,`url("${u}")`).load().then(f=>document.fonts.add(f)).catch(()=>{})}}
+const NAV={home:["Home","होम"],india:["India","भारत"],politics:["Politics","राजनीति"],world:["World","दुनिया"],investigations:["Investigations","जांच-पड़ताल"],economy:["Economy","अर्थव्यवस्था"],education:["Education","शिक्षा"],health:["Healthcare","स्वास्थ्य"],environment:["Environment","पर्यावरण"],society:["Society","समाज"],explainers:["Explainers","विश्लेषण"],opinion:["Opinion","विचार"],documentaries:["Documentaries","डॉक्यूमेंट्री"]};
+const T={en:{tag:"TRUTH • TRUST • TRANSPARENCY",search:"Search stories",sample:"Sample content, not real reporting",photo:"Photograph to be added",latest:"Latest news",desk:"The Investigation Desk",empty:"Nothing published here yet.",none:"No results. Try another word.",missing:"This article has not yet been published in English.",watch:"Watch on YouTube",about:"About us",standards:"Editorial standards",corr:"Corrections policy",results:"Search results"},
+hi:{tag:"सच • भरोसा • पारदर्शिता",search:"खबरें खोजें",sample:"नमूना सामग्री, वास्तविक रिपोर्ट नहीं",photo:"तस्वीर जोड़ी जाएगी",latest:"ताज़ा खबरें",desk:"जांच-पड़ताल",empty:"यहाँ अभी कुछ प्रकाशित नहीं हुआ है।",none:"कोई परिणाम नहीं। दूसरा शब्द आज़माएँ।",missing:"यह लेख अभी हिन्दी में प्रकाशित नहीं हुआ है।",watch:"YouTube पर देखें",about:"हमारे बारे में",standards:"संपादकीय मानक",corr:"सुधार नीति",results:"खोज परिणाम"}};
+// One ID per article; en and hi are [headline, summary].
+const A=[
+["a1","investigations",["Where did the money go? Following a public works budget","How an investigation will set out records, evidence and official responses."],["पैसा कहाँ गया? एक सार्वजनिक निर्माण बजट की पड़ताल","जांच में दस्तावेज़, सबूत और आधिकारिक जवाब कैसे रखे जाएँगे।"]],
+["a2","health",["Inside a district hospital’s working day","A sample ground report on access to care."],["ज़िला अस्पताल का एक दिन","इलाज तक पहुँच पर एक नमूना ग्राउंड रिपोर्ट।"]],
+["a3","education",["What a classroom needs before results can improve","A sample story on schools and resources."],["नतीजे सुधरने से पहले कक्षा को क्या चाहिए","स्कूलों और संसाधनों पर एक नमूना खबर।"]],
+["a4","economy",["Reading the household budget","A sample explainer on prices and incomes."],["घर के बजट को समझना","कीमतों और आमदनी पर एक नमूना विश्लेषण।"]],
+["a5","environment",["A river and the towns beside it","A sample story that has no Hindi version yet."],null],
+["a6","india",["A village waits for its road","Sample story on rural connectivity."],["सड़क के इंतज़ार में एक गाँव","ग्रामीण सड़क संपर्क पर नमूना खबर।"]],
+["a7","politics",["How a bill becomes law","Sample explainer on the legislative process."],["विधेयक कानून कैसे बनता है","विधायी प्रक्रिया पर नमूना विश्लेषण।"]],
+["a8","world",["Trade routes and what they carry","Sample story on global trade."],["व्यापार मार्ग और उनका सामान","वैश्विक व्यापार पर नमूना खबर।"]]];
+const DOCS=[["India: Poverty & Inequality | The Two Faces of India","भारत: गरीबी और असमानता | भारत के दो चेहरे"],["The Silent Crisis: Why India’s Public Hospitals Are Failing Millions","खामोश संकट: भारत के सरकारी अस्पताल करोड़ों लोगों के लिए क्यों नाकाम हो रहे हैं"],["Chinakuri: Lives Buried Beneath the Coal","चिनाकुड़ी: कोयले के नीचे दबी ज़िंदगियाँ"]];
+T.en.advertise="Advertise with us";T.hi.advertise="हमारे साथ विज्ञापन दें";
+const PAGES={advertise:[["To book an advertising space, message us on Instagram using the link below. Advertisements are always labelled and do not influence our reporting."],["विज्ञापन स्थान बुक करने के लिए नीचे दिए लिंक से हमें Instagram पर संदेश भेजें। विज्ञापन हमेशा चिह्नित होते हैं और हमारी रिपोर्टिंग को प्रभावित नहीं करते।"]],about:[["दृष्टि | SIGHT is an independent bilingual newsroom for reporting, investigations and documentaries."],["दृष्टि | SIGHT रिपोर्टिंग, जांच और डॉक्यूमेंट्री के लिए एक स्वतंत्र द्विभाषी न्यूज़रूम है।"]],standards:[["We cite sources, seek responses and label opinion separately from reporting."],["हम स्रोत बताते हैं, पक्ष माँगते हैं और विचार को खबर से अलग दर्शाते हैं।"]],corr:[["Errors are corrected openly, with a dated note on the article."],["गलतियाँ खुले तौर पर सुधारी जाती हैं और लेख पर तारीख सहित टिप्पणी दी जाती है।"]]};
+let L="en";try{L=localStorage.getItem("lang")||"en"}catch(e){}
+const $=id=>document.getElementById(id),i=()=>L=="en"?0:1,link=r=>`#${L}-${r}`;
+const txt=a=>a[2+i()];
+const card=(a,h="h3")=>{const t=txt(a);return t?`<article>${pic(a[0],t[0])}<span class="tag">${T[L].sample}</span><${h}><a href="${link(a[0])}">${t[0]}</a></${h}><p>${t[1]}</p><small>${NAV[a[1]][i()]}</small></article>`:""};
+const grid=(title,list)=>`<section class="w"><h2 class="sec">${title}</h2><div class="grid">${list.map(a=>card(a)).join("")||`<p>${T[L].empty}</p>`}</div></section>`;
+const docs=()=>`<section class="docs"><div class="w"><h2>SIGHT Originals</h2><div class="grid">${DOCS.map((d,n)=>`<article>${pic("doc-"+(n+1),d[i()])}<h3>${d[i()]}</h3><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@LearnWithSumit007">${T[L].watch}</a><small>${P("Source document to be added","स्रोत दस्तावेज़ जोड़ा जाएगा")}</small></article>`).join("")}</div></div></section>`;
+const P=(en,hi)=>L=="en"?en:hi;
+const intro=()=>`<section class="intro"><div class="w"><h1>${P("Stories that look deeper.","खबरें जो गहराई तक जाएँ।")}</h1><p>${P("Documentaries, investigations and explainers on the issues that shape public life.","जनजीवन से जुड़े मुद्दों पर डॉक्यूमेंट्री, जांच-पड़ताल और विश्लेषण।")}</p><a class="btn" href="${link("documentaries")}">${P("See our documentaries","हमारी डॉक्यूमेंट्री देखें")}</a><a class="alt" href="${link("investigations")}">${NAV.investigations[i()]}</a></div></section>`;
+const about=()=>grid2([[P("Who we are","हम कौन हैं"),P("The founder’s story and photograph will appear here.","संस्थापक की कहानी और तस्वीर यहाँ आएगी।")],[P("How we work","हम कैसे काम करते हैं"),P("We cite sources, seek responses and correct errors openly.","हम स्रोत बताते हैं, पक्ष माँगते हैं और गलतियाँ खुले तौर पर सुधारते हैं।")],[P("Work with us","हमारे साथ काम करें"),P("Researchers, editors and sponsors can message us on Instagram.","शोधकर्ता, संपादक और प्रायोजक हमें Instagram पर संदेश भेज सकते हैं।")]]);
+const grid2=l=>`<section class="w"><div class="grid">${l.map(x=>`<div><h2 class="sec">${x[0]}</h2><p>${x[1]}</p></div>`).join("")}</div></section>`;
+function route(){
+const m=location.hash.slice(1).match(/^(en|hi)-(.+)$/),r=m?m[2]:"home";if(m)L=m[1];
+try{localStorage.setItem("lang",L)}catch(e){}
+const t=T[L];document.documentElement.lang=L;
+document.querySelectorAll(".ad").forEach(x=>{x.querySelector("small").textContent=L=="en"?"Advertisement":"विज्ञापन";x.querySelector("div").innerHTML=`<a href="${link("advertise")}">${L=="en"?"Your advertisement here":"यहाँ आपका विज्ञापन"}</a>`});
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
+const logo=$("logo");logo.href=link("home");const name=L=="en"?"SIGHT":"साइट",src=find("logo-"+L);logo.innerHTML=src?`<img src="${src}" alt="${name}" width="120" height="120">`:name;
+$("tagline").textContent=t.tag;$("q").placeholder=t.search;$("q").setAttribute("aria-label",t.search);$("q").value="";
+const tab=k=>`<a href="${link(k)}" ${k==r?'aria-current="page"':""}>${NAV[k][i()]}</a>`,M=["home","investigations","opinion","explainers","documentaries"];
+$("nav").innerHTML=`<div class="w main">${M.map(tab).join("")}</div><div class="w sub">${Object.keys(NAV).filter(k=>!M.includes(k)).map(tab).join("")}</div>`;
+$("foot").innerHTML=Object.keys(PAGES).map(k=>`<a href="${link(k)}">${t[k]}</a>`).join("")+`<a target="_blank" rel="noopener" href="https://www.youtube.com/@LearnWithSumit007">YouTube</a><a target="_blank" rel="noopener" href="https://www.instagram.com/${L=="en"?"dastaavezi":"sumityada__v"}">Instagram</a>`;
+const a=A.find(x=>x[0]==r),main=$("main");
+if(a){const x=txt(a);main.innerHTML=x?`<article class="w story"><span class="tag">${t.sample}</span><h1>${x[0]}</h1><p>${x[1]}</p><small>${NAV[a[1]][i()]}</small>${pic(a[0],x[0])}</article>`:`<div class="w story"><h2>${t.missing}</h2></div>`}
+else if(r=="home"){const [f,...rest]=A.filter(txt),hero=(x,h)=>`<div class="hero"><div><span class="tag">${t.sample}</span><${h}><a href="${link(x[0])}">${txt(x)[0]}</a></${h}><p>${txt(x)[1]}</p></div>${pic(x[0],txt(x)[0])}</div>`;
+main.innerHTML=intro()+docs()+`<div class="w">${hero(f,"h2")}<div class="briefs">${rest.slice(-4).map(x=>`<a href="${link(x[0])}"><b>${NAV[x[1]][i()]}</b>${txt(x)[0]}</a>`).join("")}</div><div class="second">${hero(rest[0],"h2")}</div></div>`+grid(t.latest,rest.slice(1))+gallery()+about()}
+else if(r=="documentaries")main.innerHTML=docs()+gallery();
+else if(PAGES[r])main.innerHTML=`<div class="w story"><h1>${t[r]}</h1><p>${PAGES[r][i()][0]}</p></div>`;
+else main.innerHTML=grid((NAV[r]||NAV.home)[i()],A.filter(x=>x[1]==r&&txt(x)));
+scrollTo(0,0)}
+$("q").oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;
+const hit=s=>s.toLowerCase().includes(q),found=A.filter(a=>txt(a)&&(hit(a[2][0]+a[2][1])||a[3]&&hit(a[3].join(" ")))),d=DOCS.filter(x=>hit(x.join(" ")));
+$("main").innerHTML=`<section class="w"><h2 class="sec">${T[L].results}</h2><div class="grid">${found.map(a=>card(a)).join("")+d.map(x=>`<h3><a href="${link("documentaries")}">${x[i()]}</a></h3>`).join("")||T[L].none}</div></section>`};
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const r=location.hash.replace(/^#(en|hi)-/,"").replace("#","")||"home";L=b.dataset.l;const h=link(r);location.hash==h?route():location.hash=h});
+const tick=()=>$("clock").textContent=new Date().toLocaleString(L=="hi"?"hi-IN":"en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"})+" IST";
+addEventListener("hashchange",()=>{route();tick()});
+fetch("assets.json",{cache:"no-cache"}).then(r=>r.json()).then(l=>{FILES=l.map(p=>p.replace(/^\//,""))}).catch(()=>{}).finally(()=>{const f=find("favicon");if(f)document.querySelector("link[rel=icon]").href=f;fonts();route();tick()});setInterval(tick,15000);
+</script>
+</body>
+</html>
