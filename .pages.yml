@@ -1,0 +1,30 @@
+media:
+  input: media
+  output: media
+content:
+  - name: articles
+    label: Articles
+    type: file
+    path: articles.json
+    format: json
+    fields:
+      - name: articles
+        label: Articles
+        type: object
+        list: true
+        fields:
+          - { name: headline_en, label: Headline (English), type: string }
+          - { name: summary_en, label: Summary (English), type: text }
+          - { name: body_en, label: Full story (English), type: text }
+          - { name: author_en, label: Author (English), type: string }
+          - { name: headline_hi, label: Headline (Hindi), type: string }
+          - { name: summary_hi, label: Summary (Hindi), type: text }
+          - { name: body_hi, label: Full story (Hindi), type: text }
+          - { name: author_hi, label: Author (Hindi), type: string }
+          - name: section
+            label: Section
+            type: select
+            options:
+              values: [india, politics, world, investigations, economy, education, health, environment, society, explainers, opinion]
+          - { name: photo, label: Photo, type: image }
+          - { name: link, label: External link (optional), type: string }
