@@ -70,7 +70,7 @@ const kind=(p,x)=>new RegExp("\\.("+x+")$","i").test(p);
 const url=p=>p.split("/").map(encodeURIComponent).join("/");
 const find=(n,x=IMG)=>{const p=FILES.find(f=>base(f)==n&&kind(f,x));return p?url(p):""};
 const pic=(n,alt="")=>{const v=find(n,VID),p=find(n);return `<div class="ph">${v?`<video src="${v}" ${p?`poster="${p}"`:""} controls playsinline preload="metadata"></video>`:p?`<img src="${p}" alt="${alt.replace(/"/g,"&quot;")}" loading="lazy" decoding="async">`:T[L].photo}</div>`};
-const gallery=()=>{const used=/^(logo-(en|hi)|favicon|a\d+|doc-\d+)$/,m=FILES.filter(f=>kind(f,IMG+"|"+VID)&&!used.test(base(f)));return m.length?`<section class="w"><h2 class="sec">${P("Gallery","गैलरी")}</h2><div class="gal">${m.map(f=>kind(f,VID)?`<video src="${url(f)}#t=0.1" controls playsinline preload="metadata"></video>`:`<a href="${url(f)}" target="_blank" rel="noopener"><img src="${url(f)}" alt="${P("Gallery photo","गैलरी तस्वीर")}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>`).join("")}</div></section>`:""};
+const gallery=()=>{const used=/^(logo-(en|hi)|favicon|a\d+|doc-\d+)$/,m=FILES.filter(f=>!f.startsWith("media/")&&kind(f,IMG+"|"+VID)&&!used.test(base(f)));return m.length?`<section class="w"><h2 class="sec">${P("Gallery","गैलरी")}</h2><div class="gal">${m.map(f=>kind(f,VID)?`<video src="${url(f)}#t=0.1" controls playsinline preload="metadata"></video>`:`<a href="${url(f)}" target="_blank" rel="noopener"><img src="${url(f)}" alt="${P("Gallery photo","गैलरी तस्वीर")}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>`).join("")}</div></section>`:""};
 function fonts(){for(const [n,fam] of [["font-heading","SiteHead"],["font-body","SiteBody"]]){const u=find(n,FONT);if(u)new FontFace(fam,`url("${u}")`).load().then(f=>document.fonts.add(f)).catch(()=>{})}}
 const NAV={home:["Home","होम"],india:["India","भारत"],politics:["Politics","राजनीति"],world:["World","दुनिया"],investigations:["Investigations","जांच-पड़ताल"],economy:["Economy","अर्थव्यवस्था"],education:["Education","शिक्षा"],health:["Healthcare","स्वास्थ्य"],environment:["Environment","पर्यावरण"],society:["Society","समाज"],explainers:["Explainers","विश्लेषण"],opinion:["Opinion","विचार"],documentaries:["Documentaries","डॉक्यूमेंट्री"]};
 const T={en:{tag:"TRUTH • TRUST • TRANSPARENCY",search:"Search stories",sample:"Sample content, not real reporting",photo:"Photograph to be added",latest:"Latest news",desk:"The Investigation Desk",empty:"Nothing published here yet.",none:"No results. Try another word.",missing:"This article has not yet been published in English.",watch:"Watch on YouTube",about:"About us",standards:"Editorial standards",corr:"Corrections policy",results:"Search results"},
@@ -91,7 +91,16 @@ const PAGES={advertise:[["To book an advertising space, message us on Instagram 
 let L="en";try{L=localStorage.getItem("lang")||"en"}catch(e){}
 const $=id=>document.getElementById(id),i=()=>L=="en"?0:1,link=r=>`#${L}-${r}`;
 const txt=a=>a[2+i()];
-const card=(a,h="h3")=>{const t=txt(a);return t?`<article>${pic(a[0],t[0])}<span class="tag">${T[L].sample}</span><${h}><a href="${link(a[0])}">${t[0]}</a></${h}><p>${t[1]}</p><small>${NAV[a[1]][i()]}</small></article>`:""};
+const esc=v=>String(v||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const paras=v=>esc(v).split(/\n\s*\n/).map(x=>`<p>${x.replace(/\n/g,"<br>")}</p>`).join("");
+const photo=a=>a[6]?`<div class="ph"><img src="${esc(a[6])}" alt="" loading="lazy"></div>`:"";
+function addArticles(list){list.slice().forEach(d=>{const t=l=>d["headline_"+l]?[esc(d["headline_"+l]),esc([d["author_"+l]||d.author_en,d["summary_"+l]].filter(Boolean).join(" • "))]:null;
+let h=0;for(const c of (d.headline_en||d.headline_hi||""))h=(h*31+c.charCodeAt(0))>>>0;
+const link=/^https?:\/\//.test(d.link||"")?esc(d.link):"";
+if(t("en")||t("hi"))A.unshift(["c"+h.toString(36),NAV[d.section]?d.section:"india",t("en"),t("hi"),link,{en:paras(d.body_en),hi:paras(d.body_hi),cms:1},(d.photo||"").replace(/^\//,"")])})}
+const go=a=>a[4]?`href="${a[4]}" target="_blank" rel="noopener"`:`href="${link(a[0])}"`;
+const label=a=>a[4]?(a[4].includes("newslaundry.com")?"Newslaundry":P("Full story","पूरी खबर")):a[5]?"SIGHT":T[L].sample;
+const card=(a,h="h3")=>{const t=txt(a);return t?`<article>${a[5]?photo(a):pic(a[0],t[0])}<span class="tag">${label(a)}</span><${h}><a ${go(a)}>${t[0]}</a></${h}><p>${t[1]}</p><small>${NAV[a[1]][i()]}</small></article>`:""};
 const grid=(title,list)=>`<section class="w"><h2 class="sec">${title}</h2><div class="grid">${list.map(a=>card(a)).join("")||`<p>${T[L].empty}</p>`}</div></section>`;
 const docs=()=>`<section class="docs"><div class="w"><h2>SIGHT Originals</h2><div class="grid">${DOCS.map((d,n)=>`<article>${pic("doc-"+(n+1),d[i()])}<h3>${d[i()]}</h3><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@LearnWithSumit007">${T[L].watch}</a><small>${P("Source document to be added","स्रोत दस्तावेज़ जोड़ा जाएगा")}</small></article>`).join("")}</div></div></section>`;
 const P=(en,hi)=>L=="en"?en:hi;
@@ -110,20 +119,22 @@ const tab=k=>`<a href="${link(k)}" ${k==r?'aria-current="page"':""}>${NAV[k][i()
 $("nav").innerHTML=`<div class="w main">${M.map(tab).join("")}</div><div class="w sub">${Object.keys(NAV).filter(k=>!M.includes(k)).map(tab).join("")}</div>`;
 $("foot").innerHTML=Object.keys(PAGES).map(k=>`<a href="${link(k)}">${t[k]}</a>`).join("")+`<a target="_blank" rel="noopener" href="https://www.youtube.com/@LearnWithSumit007">YouTube</a><a target="_blank" rel="noopener" href="https://www.instagram.com/${L=="en"?"dastaavezi":"sumityada__v"}">Instagram</a>`;
 const a=A.find(x=>x[0]==r),main=$("main");
-if(a){const x=txt(a);main.innerHTML=x?`<article class="w story"><span class="tag">${t.sample}</span><h1>${x[0]}</h1><p>${x[1]}</p><small>${NAV[a[1]][i()]}</small>${pic(a[0],x[0])}</article>`:`<div class="w story"><h2>${t.missing}</h2></div>`}
-else if(r=="home"){const [f,...rest]=A.filter(txt),hero=(x,h)=>`<div class="hero"><div><span class="tag">${t.sample}</span><${h}><a href="${link(x[0])}">${txt(x)[0]}</a></${h}><p>${txt(x)[1]}</p></div>${pic(x[0],txt(x)[0])}</div>`;
-main.innerHTML=intro()+docs()+`<div class="w">${hero(f,"h2")}<div class="briefs">${rest.slice(-4).map(x=>`<a href="${link(x[0])}"><b>${NAV[x[1]][i()]}</b>${txt(x)[0]}</a>`).join("")}</div><div class="second">${hero(rest[0],"h2")}</div></div>`+grid(t.latest,rest.slice(1))+gallery()+about()}
+if(a&&a[4]){main.innerHTML=grid(NAV[a[1]][i()],[a])}
+else if(a&&a[5]&&txt(a)){const x=txt(a);main.innerHTML=`<article class="w story"><h1>${x[0]}</h1><p>${x[1]}</p>${photo(a)}${a[5][L]}</article>`}
+else if(a){const x=txt(a);main.innerHTML=x?`<article class="w story"><span class="tag">${t.sample}</span><h1>${x[0]}</h1><p>${x[1]}</p><small>${NAV[a[1]][i()]}</small>${pic(a[0],x[0])}</article>`:`<div class="w story"><h2>${t.missing}</h2></div>`}
+else if(r=="home"){const [f,...rest]=A.filter(x=>!x[5]&&txt(x)),hero=(x,h)=>`<div class="hero"><div><span class="tag">${label(x)}</span><${h}><a ${go(x)}>${txt(x)[0]}</a></${h}><p>${txt(x)[1]}</p></div>${x[5]?photo(x):pic(x[0],txt(x)[0])}</div>`;
+main.innerHTML=intro()+`<div class="w">${A.filter(x=>x[5]&&txt(x)).map(x=>card(x,"h2")).join("")}</div>`+docs()+`<div class="w">${hero(f,"h2")}<div class="briefs">${rest.slice(-4).map(x=>`<a ${go(x)}><b>${NAV[x[1]][i()]}</b>${txt(x)[0]}</a>`).join("")}</div><div class="second">${hero(rest[0],"h2")}</div></div>`+grid(t.latest,rest.slice(1))+gallery()+about()}
 else if(r=="documentaries")main.innerHTML=docs()+gallery();
 else if(PAGES[r])main.innerHTML=`<div class="w story"><h1>${t[r]}</h1><p>${PAGES[r][i()][0]}</p></div>`;
 else main.innerHTML=grid((NAV[r]||NAV.home)[i()],A.filter(x=>x[1]==r&&txt(x)));
 scrollTo(0,0)}
 $("q").oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;
-const hit=s=>s.toLowerCase().includes(q),found=A.filter(a=>txt(a)&&(hit(a[2][0]+a[2][1])||a[3]&&hit(a[3].join(" ")))),d=DOCS.filter(x=>hit(x.join(" ")));
+const hit=s=>s.toLowerCase().includes(q),found=A.filter(a=>txt(a)&&(hit((a[2]||[]).join(" "))||hit((a[3]||[]).join(" ")))),d=DOCS.filter(x=>hit(x.join(" ")));
 $("main").innerHTML=`<section class="w"><h2 class="sec">${T[L].results}</h2><div class="grid">${found.map(a=>card(a)).join("")+d.map(x=>`<h3><a href="${link("documentaries")}">${x[i()]}</a></h3>`).join("")||T[L].none}</div></section>`};
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const r=location.hash.replace(/^#(en|hi)-/,"").replace("#","")||"home";L=b.dataset.l;const h=link(r);location.hash==h?route():location.hash=h});
 const tick=()=>$("clock").textContent=new Date().toLocaleString(L=="hi"?"hi-IN":"en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"})+" IST";
 addEventListener("hashchange",()=>{route();tick()});
-fetch("assets.json",{cache:"no-cache"}).then(r=>r.json()).then(l=>{FILES=l.map(p=>p.replace(/^\//,""))}).catch(()=>{}).finally(()=>{const f=find("favicon");if(f)document.querySelector("link[rel=icon]").href=f;fonts();route();tick()});setInterval(tick,15000);
+fetch("articles.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>addArticles(j.articles||[])).catch(()=>{}).then(()=>fetch("assets.json",{cache:"no-cache"}).then(r=>r.json()).then(l=>{FILES=l.map(p=>p.replace(/^\//,""))})).catch(()=>{}).finally(()=>{const f=find("favicon");if(f)document.querySelector("link[rel=icon]").href=f;fonts();route();tick()});setInterval(tick,15000);
 </script>
 </body>
 </html>
