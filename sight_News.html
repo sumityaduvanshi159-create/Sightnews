@@ -53,7 +53,7 @@ const SEC={all:['All','सभी'],world:['World','दुनिया'],india:['
 const DOCS=[['#7a4b12','India: Poverty & Inequality | The Two Faces of India (Parts 1 & 2)','भारत: ग़रीबी और असमानता'],['#0d5c63','The Silent Crisis: Why India’s Public Hospitals Are Failing Millions','सरकारी अस्पतालों का ख़ामोश संकट'],['#3a3a44','Chinakuri: Lives Buried Beneath the Coal','चिनाकुड़ी: कोयले के नीचे दबी ज़िंदगियाँ']];
 const t=x=>T(x[4][0],x[4][1]),pts=x=>T(x[5],x[6]);
 const art=x=>`<div class="art" style="--a:${x[2]}">${x[3]}</div>`;
-const meta=x=>`<small>29 ${T('Dec','दिसंबर')} | ${T(...SEC[x[1]])}</small>`;
+const meta=x=>`<small>${x[7]||'29 '+T('Dec','दिसंबर')} | ${T(...SEC[x[1]])}</small>`;
 const row=x=>`<div class="row" tabindex="0" data-id="${x[0]}">${art(x)}<div><h2>${t(x)}</h2>${meta(x)}</div></div>`;
 const none=()=>`<div class="card"><p>${T('No stories here yet.','यहाँ अभी कोई ख़बर नहीं है।')}</p></div>`;
 const VIDS=[["Ladakh", "लद्दाख", "#8a3b12", [["b9DHFY96_Eg", "Before the Violence: Ladakh’s Peaceful Protest"], ["8067oHmeThE", "Why is 6th Schedule Important for Ladakh"], ["iatnYAeW8d8", "Exclusive Interview Army Veteran | Ladakh Protest On Ground"]]], ["Politics & Elections", "राजनीति और चुनाव", "#4b3b73", [["84iDSeryGUU", "Friendship Files - Modi Adani"], ["VJRFZEfQS28", "Dhruv Rathee Joins CJP Protest | Gyanesh Kumar | Rahul Gandhi | Priyanka Gandhi"], ["HRIOUgMmuNQ", "Rahul Gandhi vs Delhi Police & Election Commission | LoP | Gyanesh Kumar | Sting | Khan Chacha"], ["sHhRRFIbrzM", "Suryakant Questions Gyanesh Kumar Over Supreme Court Approval | Delhi Protest"]]], ["News Roundup", "ख़बरें एक नज़र में", "#0d4f7a", [["EKF5fT-5rE8", "31% Ethanol in Petrol? | India's Poverty Falls to 2.6% | Netanyahu's The End"], ["_6HB3CdVxTc", "1 Crore Votes Deleted in Karnataka? | ITBP–China Face-off in Arunachal Pradesh"]]], ["Ground Reports & Journalism", "ज़मीनी रिपोर्ट और पत्रकारिता", "#14643c", [["hs0DvAmQDJY", "Trying Independent Journalism is Hard | CJP Protest Mumbai | Delhi Protest | Neha Bora"], ["1xoQrUDFBKU", "This Village was in Pakistan before 1971"]]]];
@@ -95,4 +95,6 @@ draw()};
 document.onkeydown=e=>{if(e.key=='Enter'&&e.target.matches('div[tabindex]'))e.target.click()};
 onhashchange=()=>{draw();scrollTo(0,0)};
 draw();
-</script></body></html>
+</script><script src="config.js"></script>
+<script>sightArticles().then(l=>{const e=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');S.unshift(...l.map(a=>['db'+a.id,Object.hasOwn(SEC,a.section)?a.section:'india','#8a0f1d','SIGHT',[e(a.headline_en),e(a.headline_hi||a.headline_en)],[e(a.summary_en)],[e(a.summary_hi||a.summary_en)],a.updated_at.slice(0,10)]));draw()})</script>
+</body></html>
