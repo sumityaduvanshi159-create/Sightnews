@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIGHT Staff</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:600px;margin:auto;padding:16px}input,textarea,select,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0}.c{border:1px solid #888;border-radius:8px;padding:10px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body>
+<h2>SIGHT Staff</h2><div id="m">Loading…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const F=["headline_en","summary_en","author_en","headline_hi","summary_hi","author_hi","section","photo","link"];
+let db,me,edit=null;
+const el=(t,x,p=m)=>{const n=document.createElement(t);if(x)n.textContent=x;p.append(n);return n};
+const btn=(x,f,p=m)=>{el("button",x,p).onclick=f};
+const done=r=>{if(r.error)alert(r.error.message);else if(r.data&&Array.isArray(r.data)&&!r.data.length)alert("Not saved. It changed or you lack permission.");show()};
+async function show(){
+ const {data:{user}}=await db.auth.getUser();m.textContent="";
+ if(!user){const e=el("input"),p=el("input");e.placeholder="Email";p.placeholder="Password";p.type="password";
+  btn("Log in",async()=>done(await db.auth.signInWithPassword({email:e.value,password:p.value})));
+  btn("Sign up",async()=>{const r=await db.auth.signUp({email:e.value,password:p.value,options:{emailRedirectTo:location.href}});alert(r.error?r.error.message:"Check your email to confirm")});return}
+ me=(await db.from("profiles").select().eq("id",user.id).single()).data;
+ btn("Log out",async()=>{await db.auth.signOut();edit=null;show()});
+ if(!me||me.role=="pending"){el("p","Waiting for the founder's approval.");return}
+ el("h3",edit?"Edit article":"New draft");
+ const inp={};for(const k of F){const n=inp[k]=el(k.startsWith("summary")?"textarea":"input");n.placeholder=k;n.value=edit?edit[k]||"":k=="section"?"india":""}
+ btn("Save draft",async()=>{const v={status:"draft"};F.forEach(k=>v[k]=inp[k].value);const r=await(edit?db.from("articles").update(v).eq("id",edit.id):db.from("articles").insert(v)).select();if(!r.error)edit=null;done(r)});
+ el("h3","Articles");
+ for(const a of (await db.from("articles").select().order("updated_at",{ascending:false})).data||[]){
+  const c=el("div");c.className="c";el("b",a.status.toUpperCase(),c);el("div",F.map(k=>k+": "+(a[k]||"")).join("\n"),c);
+  if(me.role=="admin"||a.status=="draft")btn("Edit",()=>{edit=a;show()},c);
+  if(me.role=="admin")btn(a.status=="draft"?"Approve & publish":"Unpublish",async()=>done(await db.from("articles").update({status:a.status=="draft"?"published":"draft"}).eq("id",a.id).eq("updated_at",a.updated_at).select()),c)}
+ if(me.role=="admin"){el("h3","People");
+  for(const u of (await db.from("profiles").select().neq("id",me.id)).data||[]){const c=el("div",u.email);c.className="c";const s=el("select","",c);
+   for(const r of ["pending","journalist","editor"])el("option",r,s);s.value=u.role;
+   s.onchange=async()=>done(await db.from("profiles").update({role:s.value}).eq("id",u.id).select())}}
+}
+if(!SB_URL)m.textContent="Add your Supabase URL and key to config.js first.";else{db=supabase.createClient(SB_URL,SB_KEY);show()}
+</script></body></html>
